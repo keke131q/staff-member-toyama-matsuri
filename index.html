@@ -6,7 +6,7 @@
     <!-- 検索エンジンにインデックスされないように設定 -->
     <meta name="robots" content="noindex, nofollow">
     
-    <title>協賛パートナー・スタッフメンバーのご紹介 | 誇高MATSURI in 富山</title>
+    <title>スタッフメンバーのご紹介 | 誇高MATSURI in 富山</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,17 +17,17 @@
     
     <style>
         :root {
-            /* きらびやかなカラーパレット */
+            /* きらびやかで上品なカラーパレット */
             --primary-blue: #0f2e4a; 
             --bg-color: #fcfbf9;
             --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            --gold-light: linear-gradient(135deg, rgba(191, 149, 63, 0.1), rgba(252, 246, 186, 0.3));
             --gold-text: #B38728;
-            --silver-gradient: linear-gradient(135deg, #e0e0e0, #f8f8f8, #c8c8c8, #ffffff, #b0b0b0);
             --text-main: #333333;
             --text-muted: #666666;
             --white: #ffffff;
-            --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 12px 30px rgba(179, 135, 40, 0.15);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 24px rgba(179, 135, 40, 0.15);
             --radius: 16px;
         }
 
@@ -42,7 +42,7 @@
             font-family: 'Noto Sans JP', sans-serif;
             color: var(--text-main);
             background-color: var(--bg-color);
-            /* 高級感のある背景パターン */
+            /* 高級感のある背景パターン（うっすらとした光） */
             background-image: 
                 radial-gradient(circle at 100% 0%, rgba(191, 149, 63, 0.05) 0%, transparent 40%),
                 radial-gradient(circle at 0% 100%, rgba(15, 46, 74, 0.05) 0%, transparent 40%);
@@ -66,19 +66,33 @@
             padding: 40px 16px 80px;
         }
 
-        /* 共通セクションヘッダー */
-        .section-header {
+        /* ヘッダー領域 */
+        .profile-header {
             text-align: center;
-            margin: 50px 0 30px;
+            margin-bottom: 40px;
             animation: fadeInDown 0.8s ease-out;
         }
-        .section-title {
-            font-size: 1.6rem;
+        .profile-icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 20px rgba(179, 135, 40, 0.3);
+        }
+        .profile-icon-wrap i {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+        }
+        .page-title {
+            font-size: 1.5rem;
             color: var(--primary-blue);
             font-weight: 900;
-            margin-bottom: 8px;
-            display: inline-block;
-            position: relative;
+            margin-bottom: 12px;
+            line-height: 1.4;
         }
         .text-gold {
             background: var(--gold-gradient);
@@ -86,198 +100,68 @@
             -webkit-text-fill-color: transparent;
             display: inline-block;
         }
-
-        /* ==================================================
-           【1】きらびやかな協賛スポンサーカードデザイン
-        ================================================== */
-        .sponsor-card {
-            display: block;
-            background: var(--white);
-            border-radius: var(--radius);
-            margin-bottom: 24px;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            position: relative;
-            z-index: 1;
-        }
-        .sponsor-card:active {
-            transform: scale(0.98);
-        }
-        .sponsor-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
+        .page-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            line-height: 1.6;
         }
 
-        /* ▼ ランク1 (トップ) : 一番大きく、キラッと光るエフェクト付き ▼ */
-        .rank-top {
-            padding: 3px; /* ゴールド枠の太さ */
-            background: var(--gold-gradient);
-            box-shadow: 0 10px 25px rgba(179, 135, 40, 0.3);
-        }
-        .rank-top .sponsor-inner {
-            background: var(--white);
-            border-radius: 13px;
-            padding: 24px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        /* キラッと光るアニメーション */
-        .shine-effect::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-25deg);
-            animation: shine 5s infinite;
-            pointer-events: none;
-        }
-        @keyframes shine {
-            0% { left: -100%; }
-            15% { left: 200%; }
-            100% { left: 200%; }
-        }
-        .rank-top .sponsor-img-wrap {
-            width: 100%;
-            aspect-ratio: 16 / 9; /* 大きく表示 */
-            background: #f0f0f0;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .rank-top .sponsor-name {
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--primary-blue);
-        }
-
-        /* ▼ ランク2 (ゴールド) ▼ */
-        .rank-gold {
-            border: 2px solid #D4AF37;
-        }
-        .rank-gold .sponsor-inner {
-            padding: 16px;
+        /* メンバーカード共通設定 */
+        .member-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 20px;
+            animation: fadeInUp 0.8s ease-out forwards;
         }
-        .rank-gold .sponsor-img-wrap {
-            width: 100%;
-            aspect-ratio: 2 / 1;
-            background: #f5f5f5;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        /* ▼ ランク3 (シルバー) ▼ */
-        .rank-silver {
-            border: 1px solid #ccc;
-        }
-        .rank-silver .sponsor-inner {
-            padding: 16px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .rank-silver .sponsor-img-wrap {
-            width: 120px;
-            height: 80px;
-            background: #f5f5f5;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        .rank-silver .sponsor-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
-
-        /* スポンサー画像共通設定 */
-        .sponsor-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .img-placeholder-text {
-            color: #999;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        .sponsor-sub {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-            font-weight: 500;
-        }
-
-        /* ==================================================
-           【2】ブース出展（ボタンデザイン）
-        ================================================== */
-        .booth-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--white);
-            padding: 18px 20px;
-            border-radius: var(--radius);
-            border: 2px solid var(--primary-blue);
-            color: var(--primary-blue);
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 12px;
-            font-weight: 800;
-            font-size: 1.1rem;
-        }
-        .booth-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(15, 46, 74, 0.15);
-            background: linear-gradient(135deg, #f8fbfd 0%, #eef5fa 100%);
-        }
-        .booth-icon {
-            color: var(--gold-text);
-            margin-right: 12px;
-        }
-        .booth-arrow {
-            color: var(--primary-blue);
-            opacity: 0.5;
-            transition: transform 0.3s;
-        }
-        .booth-btn:hover .booth-arrow {
-            transform: translateX(4px);
-            opacity: 1;
-        }
-
-        /* ==================================================
-           【3】メンバー紹介（画像＋テキスト）
-        ================================================== */
         .member-card {
             display: flex;
             flex-direction: column;
             background: var(--white);
-            border: 1px solid #e5e5e5;
+            border: 1px solid #f0f0f0;
             border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 16px;
+            padding: 24px 20px;
             box-shadow: var(--shadow-sm);
             position: relative;
+            overflow: hidden;
         }
-        /* リンクがある（遷移する）メンバーのホバーエフェクト */
+        
+        /* ▼ 遷移先があるカード（リンク）のホバーエフェクト ▼ */
+        a.member-card {
+            cursor: pointer;
+        }
+        a.member-card:active {
+            transform: scale(0.98);
+        }
         a.member-card:hover {
             transform: translateY(-4px);
             box-shadow: var(--shadow-lg);
-            border-color: var(--gold-text);
+            border-color: #e8d095;
         }
+
+        /* ▼ 遷移先がないカード（テキストのみ）の非リンク設定 ▼ */
+        div.member-card {
+            cursor: default;
+        }
+
+        /* 主催者用特別デザイン */
+        .card-organizer {
+            background: var(--gold-light);
+            border: 1px solid #e8d095;
+        }
+        .organizer-badge {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* カード内レイアウト */
         .member-header {
             display: flex;
             align-items: center;
@@ -285,11 +169,11 @@
             margin-bottom: 16px;
         }
         .member-icon {
-            width: 70px;
-            height: 70px;
+            width: 75px;
+            height: 75px;
             border-radius: 50%;
             background: #f0f0f0;
-            border: 2px solid var(--gold-text);
+            border: 2px solid #d4af37;
             overflow: hidden;
             flex-shrink: 0;
             display: flex;
@@ -301,15 +185,26 @@
             height: 100%;
             object-fit: cover;
         }
+        .img-placeholder-text {
+            color: #999;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .member-info {
+            flex: 1;
+        }
         .member-catch {
             font-size: 0.8rem;
             color: var(--gold-text);
             font-weight: 800;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             line-height: 1.4;
         }
         .member-name {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 900;
             color: var(--primary-blue);
             line-height: 1.3;
@@ -319,17 +214,30 @@
             color: #444;
             line-height: 1.7;
             font-weight: 500;
-            background: #f9f9f9;
-            padding: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 14px;
             border-radius: 8px;
+            border: 1px solid #f0f0f0;
         }
+        /* 主催者以外の説明背景 */
+        div.member-card .member-desc, 
+        a.member-card:not(.card-organizer) .member-desc {
+            background: #f9f9fa;
+        }
+
+        /* リンクアイコン（矢印） */
         .member-arrow {
             position: absolute;
             top: 24px;
             right: 20px;
             color: var(--gold-text);
             font-size: 1.2rem;
-            opacity: 0.7;
+            opacity: 0.5;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        a.member-card:hover .member-arrow {
+            transform: translateX(4px);
+            opacity: 1;
         }
 
         /* 戻るボタン */
@@ -341,10 +249,16 @@
             text-decoration: underline;
             text-align: center;
             width: 100%;
+            font-size: 1.05rem;
         }
 
+        /* アニメーション */
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -353,329 +267,186 @@
 
     <div class="container">
         
-        <!-- ==================================================
-             【セクション1】協賛スポンサー
-        ================================================== -->
-        <div class="section-header">
-            <h2 class="section-title serif">
-                <i class="fa-solid fa-crown text-gold"></i><br>
-                <span class="text-gold">協賛パートナー</span>
-            </h2>
-            <p class="text-muted" style="font-size: 0.85rem; margin-top: 8px; font-weight: 700;">
-                本講演会を温かくご支援くださる皆様
+        <!-- ヘッダーエリア -->
+        <div class="profile-header">
+            <div class="profile-icon-wrap">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h1 class="page-title serif">誇高MATSURI in 富山<br><span class="text-gold">実行委員メンバーのご紹介</span></h1>
+            <p class="page-desc">
+                本講演会を共に創り上げる、熱い想いを持った<br>運営メンバーをご紹介します！<br>
+                それぞれの活動もぜひご覧ください✨
             </p>
         </div>
 
-        <!-- ▼ トップスポンサー (一番大きい・キラキラエフェクト) ▼ -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-top shine-effect">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <!-- ▼ ここに「リアライフ」の画像名を入力してください ▼ -->
-                    <img src="ここにリアライフの画像名.jpgを入力してください" alt="輝く女性応援プロジェクト リアライフ" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="img-placeholder-text" style="display: none;">広告画像をここに挿入</span>
-                </div>
-                <h3 class="sponsor-name">輝く女性応援プロジェクト<br>リアライフ</h3>
-                <!-- ▼ 既存のサブキャッチコピーを絶対に変えずにここに入力 ▼ -->
-                <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
-            </div>
-        </a>
+        <div class="member-list">
 
-        <!-- ▼ ゴールドスポンサー (その次に大きい) ▼ -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-gold">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <!-- ▼ ここに「安井ちあき」の画像名を入力してください ▼ -->
-                    <img src="ここに安井ちあきの画像名.jpgを入力してください" alt="安井ちあき" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="img-placeholder-text" style="display: none;">広告画像をここに挿入</span>
+            <!-- ==============================================
+                 1. 岡本 奎一 (主催 / 遷移あり)
+            ================================================== -->
+            <a href="https://mirai-shisou-sensei.vercel.app" target="_blank" rel="noopener noreferrer" class="member-card card-organizer">
+                <div><span class="organizer-badge"><i class="fa-solid fa-crown"></i> 主催</span></div>
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに岡本奎一の画像名.jpgを入力してください" alt="岡本 奎一" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">輝く未来を支える先生<br>未来志創プロジェクト 代表<br>富山西部ベースボールクラブ 代表</div>
+                        <div class="member-name">岡本 奎一 (けいいち先生)</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name" style="font-size: 1.15rem; color: var(--primary-blue); font-weight: 900;">安井ちあき</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
-                </div>
-            </div>
-        </a>
+                <i class="fa-solid fa-chevron-right member-arrow"></i>
+            </a>
 
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-gold">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <!-- ▼ ここに「小さな冒険学舎」の画像名を入力してください ▼ -->
-                    <img src="ここに小さな冒険学舎の画像名.jpgを入力してください" alt="小さな冒険学舎" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="img-placeholder-text" style="display: none;">広告画像をここに挿入</span>
+            <!-- ==============================================
+                 2. 平 雄造 (遷移なし)
+            ================================================== -->
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに平雄造の画像名.jpgを入力してください" alt="平 雄造" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">不登校を乗り越える</div>
+                        <div class="member-name">平 雄造</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name" style="font-size: 1.15rem; color: var(--primary-blue); font-weight: 900;">小さな冒険学舎</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
-                </div>
-            </div>
-        </a>
-
-        <!-- ▼ シルバースポンサー (さらにその次 ＆ 追加団体) ▼ -->
-        <!-- 新井電気管理事務所 -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここに新井電気管理事務所の画像名.jpgを入力してください" alt="新井電気管理事務所" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <h3 class="sponsor-name">新井電気管理事務所</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
+                <div class="member-desc">
+                    「登校してほしい…」と涙したママへ<br>
+                    ◻︎片目が見えなくなった元教師<br>
+                    ◻︎2000人以上と面談<br>
+                    ◻︎泣ける体験授業「母 -mother-」<br>
+                    ・1000年先に、子どもの笑顔を<br>
+                    ・不登校支援の先生もやってます
                 </div>
             </div>
-        </a>
 
-        <!-- オモロー授業発表会 -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここにオモロー授業発表会の画像名.jpgを入力してください" alt="オモロー授業発表会" onerror="this.style.display='none';">
+            <!-- ==============================================
+                 3. 岡本 瑞生 (遷移あり)
+            ================================================== -->
+            <a href="https://www.instagram.com/_._._mo333/" target="_blank" rel="noopener noreferrer" class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに岡本瑞生の画像名.jpgを入力してください" alt="岡本 瑞生" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">0-3歳能力開発サポーター</div>
+                        <div class="member-name">岡本 瑞生</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name">オモロー授業発表会</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
+                <div class="member-desc">
+                    ◯ 0〜3歳の脳のゴールデンタイムからアプローチ<br>
+                    ◯ 一人ひとり異なる個性や特性を理解し、その子に合った関わり方をアドバイス<br>
+                    ◯ 「自分らしく伸びる力」や「未来につながる能力」を0-3歳から育む
+                </div>
+                <i class="fa-solid fa-chevron-right member-arrow"></i>
+            </a>
+
+            <!-- ==============================================
+                 4. 小幡 海翔 (遷移なし)
+            ================================================== -->
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに小幡海翔の画像名.jpgを入力してください" alt="小幡 海翔" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">情熱を頼りに生きる公立学校教員</div>
+                        <div class="member-name">小幡 海翔</div>
+                    </div>
+                </div>
+                <div class="member-desc">
+                    情報に振り回されず社会で強く生き抜く子どもたちを育てたい！という願いの下、日々「子どもが思考をフル回転している授業」に挑戦中！<br>
+                    大学の卒論は「吉田松蔭の幕府観」。松蔭先生の志に心を揺さぶられました！
                 </div>
             </div>
-        </a>
 
-        <!-- 誠のグローブメンテナンス -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここに誠のグローブメンテナンスの画像名.jpgを入力してください" alt="誠のグローブメンテナンス" onerror="this.style.display='none';">
+            <!-- ==============================================
+                 5. 堀 来旗 (遷移なし)
+            ================================================== -->
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに堀来旗の画像名.jpgを入力してください" alt="堀 来旗" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">日々新たな挑戦を続ける男</div>
+                        <div class="member-name">堀 来旗</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name">誠のグローブメンテナンス</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
+                <div class="member-desc">
+                    建設会社で建築について勉強中の20歳会社員。<br>
+                    自分が知らない新たな人や場所に触れて、また新たな学びを得たい。<br>
+                    今回の講演会も、自分にとってより良い学びになるのが楽しみです。
                 </div>
             </div>
-        </a>
 
-        <!-- 花職人 (追加) -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここに花職人の画像名.jpgを入力してください" alt="花職人" onerror="this.style.display='none';">
+            <!-- ==============================================
+                 6. 野坂 康太 (遷移なし)
+            ================================================== -->
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに野坂康太の画像名.jpgを入力してください" alt="野坂 康太" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">音楽で心を揺さぶる社会人ドラマー</div>
+                        <div class="member-name">野坂 康太</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name">花職人</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
+                <div class="member-desc">
+                    高卒で社会人になってからドラムを始め、駆け出し社会人ドラマーとして富山県で活動開始。<br>
+                    ローカルバンド複数兼任中。<br>
+                    Candy Call、The Link Key 他、Dr担当
                 </div>
             </div>
-        </a>
 
-        <!-- 植栽屋うえる メンタルセラピスト (追加) -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここに植栽屋うえるの画像名.jpgを入力してください" alt="植栽屋うえる メンタルセラピスト" onerror="this.style.display='none';">
+            <!-- ==============================================
+                 7. 清光 開道 (遷移あり)
+            ================================================== -->
+            <a href="https://www.instagram.com/fukkatsunotoyama/" target="_blank" rel="noopener noreferrer" class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに清光開道の画像名.jpgを入力してください" alt="清光 開道" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">富山大学 都市・交通デザイン学科</div>
+                        <div class="member-name">清光 開道</div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="sponsor-name">植栽屋うえる<br>メンタルセラピスト</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
+                <div class="member-desc">
+                    『復活の富山』というチーム名で富山の活性化に六月から取り組み始めました。今は少しずつですがコミュニティを広げ、大学や町内会との連携を進めています。目指すはやりたいこと全部やれる大学生！誰よりも人生楽しんでやります！
+                </div>
+                <i class="fa-solid fa-chevron-right member-arrow"></i>
+            </a>
+
+            <!-- ==============================================
+                 8. 松﨑 美海 (遷移なし)
+            ================================================== -->
+            <div class="member-card">
+                <div class="member-header">
+                    <div class="member-icon">
+                        <img src="ここに松﨑美海の画像名.jpgを入力してください" alt="松﨑 美海" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="img-placeholder-text" style="display: none;">画像<br>挿入</span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-catch">富山国際大学 子ども育成学部 1年</div>
+                        <div class="member-name">松﨑 美海</div>
+                    </div>
+                </div>
+                <div class="member-desc">
+                    将来、中学校社会科の教員を目指しています。これからを担う全ての子どもたちが自ら「学校に行きたい」「学校が楽しい」と思える学級・学校を作りたいと思っています！
                 </div>
             </div>
-        </a>
 
-        <!-- 株式会社タマリバー (追加) -->
-        <a href="<!-- ★ここに既存のURLを入力★ -->" target="_blank" rel="noopener noreferrer" class="sponsor-card rank-silver">
-            <div class="sponsor-inner">
-                <div class="sponsor-img-wrap">
-                    <img src="ここに株式会社タマリバーの画像名.jpgを入力してください" alt="株式会社タマリバー" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <h3 class="sponsor-name">株式会社タマリバー</h3>
-                    <p class="sponsor-sub">ここに既存のサブキャッチコピーを入力してください</p>
-                </div>
-            </div>
-        </a>
-
-
-        <!-- ==================================================
-             【セクション2】ブース出展
-        ================================================== -->
-        <div class="section-header" style="margin-top: 60px;">
-            <h2 class="section-title serif">
-                <i class="fa-solid fa-store text-gold"></i><br>
-                <span class="text-gold">ブース出展</span>
-            </h2>
-        </div>
-
-        <!-- 1. リアライフ (既存URL) -->
-        <a href="<!-- ★これまで記載したURLをここに入力★ -->" target="_blank" rel="noopener noreferrer" class="booth-btn">
-            <div><i class="fa-solid fa-star booth-icon"></i>輝く女性応援プロジェクト リアライフ</div>
-            <i class="fa-solid fa-chevron-right booth-arrow"></i>
-        </a>
-
-        <!-- 2. 小さな冒険学舎 (既存URL) -->
-        <a href="<!-- ★これまで記載したURLをここに入力★ -->" target="_blank" rel="noopener noreferrer" class="booth-btn">
-            <div><i class="fa-solid fa-star booth-icon"></i>小さな冒険学舎</div>
-            <i class="fa-solid fa-chevron-right booth-arrow"></i>
-        </a>
-
-        <!-- 3. オモロー授業発表会 (既存URL) -->
-        <a href="<!-- ★これまで記載したURLをここに入力★ -->" target="_blank" rel="noopener noreferrer" class="booth-btn">
-            <div><i class="fa-solid fa-star booth-icon"></i>オモロー授業発表会</div>
-            <i class="fa-solid fa-chevron-right booth-arrow"></i>
-        </a>
-
-        <!-- 4. とやまハッピースクール (URL新規貼り付け) -->
-        <a href="<!-- ★ここに「とやまハッピースクール」のURLを貼り付けてください★ -->" target="_blank" rel="noopener noreferrer" class="booth-btn">
-            <div><i class="fa-solid fa-star booth-icon"></i>とやまハッピースクール</div>
-            <i class="fa-solid fa-chevron-right booth-arrow"></i>
-        </a>
-
-
-        <!-- ==================================================
-             【セクション3】実行委員メンバー
-        ================================================== -->
-        <div class="section-header" style="margin-top: 60px;">
-            <h2 class="section-title serif">
-                <i class="fa-solid fa-users text-gold"></i><br>
-                <span class="text-gold">実行委員メンバー</span>
-            </h2>
-            <p class="text-muted" style="font-size: 0.85rem; margin-top: 8px; font-weight: 700;">
-                本講演会を共に創り上げる熱いメンバー
-            </p>
-        </div>
-
-        <!-- 1. 岡本 奎一 (遷移あり) -->
-        <a href="https://mirai-shisou-sensei.vercel.app" target="_blank" rel="noopener noreferrer" class="member-card">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに岡本奎一の画像名.jpgを入力してください" alt="岡本 奎一" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">主催 / 輝く未来を支える先生<br>未来志創プロジェクト 代表<br>富山西部ベースボールクラブ 代表</div>
-                    <div class="member-name">岡本 奎一 (けいいち先生)</div>
-                </div>
-            </div>
-            <i class="fa-solid fa-chevron-right member-arrow"></i>
-        </a>
-
-        <!-- 2. 平 雄造 (遷移なし → aタグではなくdivタグを使用) -->
-        <div class="member-card" style="box-shadow: var(--shadow-sm); transform: none;">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに平雄造の画像名.jpgを入力してください" alt="平 雄造" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">不登校を乗り越える</div>
-                    <div class="member-name">平 雄造</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                「登校してほしい…」と涙したママへ<br>
-                ◻︎片目が見えなくなった元教師<br>
-                ◻︎2000人以上と面談<br>
-                ◻︎泣ける体験授業「母 -mother-」<br>
-                ・1000年先に、子どもの笑顔を<br>
-                ・不登校支援の先生もやってます
-            </div>
-        </div>
-
-        <!-- 3. 岡本 瑞生 (遷移あり) -->
-        <a href="https://www.instagram.com/_._._mo333/" target="_blank" rel="noopener noreferrer" class="member-card">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに岡本瑞生の画像名.jpgを入力してください" alt="岡本 瑞生" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">0-3歳能力開発サポーター</div>
-                    <div class="member-name">岡本 瑞生</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                ◯ 0〜3歳の脳のゴールデンタイムからアプローチ<br>
-                ◯ 一人ひとり異なる個性や特性を理解し、その子に合った関わり方をアドバイス<br>
-                ◯ 「自分らしく伸びる力」や「未来につながる能力」を0-3歳から育む
-            </div>
-            <i class="fa-solid fa-chevron-right member-arrow"></i>
-        </a>
-
-        <!-- 4. 小幡 海翔 (遷移なし) -->
-        <div class="member-card" style="box-shadow: var(--shadow-sm); transform: none;">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに小幡海翔の画像名.jpgを入力してください" alt="小幡 海翔" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">情熱を頼りに生きる公立学校教員</div>
-                    <div class="member-name">小幡 海翔</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                情報に振り回されず社会で強く生き抜く子どもたちを育てたい！という願いの下、日々「子どもが思考をフル回転している授業」に挑戦中！<br>
-                大学の卒論は「吉田松蔭の幕府観」。松蔭先生の志に心を揺さぶられました！
-            </div>
-        </div>
-
-        <!-- 5. 堀 来旗 (遷移なし) -->
-        <div class="member-card" style="box-shadow: var(--shadow-sm); transform: none;">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに堀来旗の画像名.jpgを入力してください" alt="堀 来旗" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">日々新たな挑戦を続ける男</div>
-                    <div class="member-name">堀 来旗</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                建設会社で建築について勉強中の20歳会社員。<br>
-                自分が知らない新たな人や場所に触れて、また新たな学びを得たい。<br>
-                今回の講演会も、自分にとってより良い学びになるのが楽しみです。
-            </div>
-        </div>
-
-        <!-- 6. 野坂 康太 (遷移なし) -->
-        <div class="member-card" style="box-shadow: var(--shadow-sm); transform: none;">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに野坂康太の画像名.jpgを入力してください" alt="野坂 康太" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">音楽で心を揺さぶる社会人ドラマー</div>
-                    <div class="member-name">野坂 康太</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                高卒で社会人になってからドラムを始め、駆け出し社会人ドラマーとして富山県で活動開始。<br>
-                ローカルバンド複数兼任中。<br>
-                Candy Call、The Link Key 他、Dr担当
-            </div>
-        </div>
-
-        <!-- 7. 清光 開道 (遷移あり) -->
-        <a href="https://www.instagram.com/fukkatsunotoyama/" target="_blank" rel="noopener noreferrer" class="member-card">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに清光開道の画像名.jpgを入力してください" alt="清光 開道" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">富山大学 都市・交通デザイン学科</div>
-                    <div class="member-name">清光 開道</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                『復活の富山』というチーム名で富山の活性化に六月から取り組み始めました。今は少しずつですがコミュニティを広げ、大学や町内会との連携を進めています。目指すはやりたいこと全部やれる大学生！誰よりも人生楽しんでやります！
-            </div>
-            <i class="fa-solid fa-chevron-right member-arrow"></i>
-        </a>
-
-        <!-- 8. 松﨑 美海 (遷移なし) -->
-        <div class="member-card" style="box-shadow: var(--shadow-sm); transform: none;">
-            <div class="member-header">
-                <div class="member-icon">
-                    <img src="ここに松﨑美海の画像名.jpgを入力してください" alt="松﨑 美海" onerror="this.style.display='none';">
-                </div>
-                <div>
-                    <div class="member-catch">富山国際大学 子ども育成学部 1年</div>
-                    <div class="member-name">松﨑 美海</div>
-                </div>
-            </div>
-            <div class="member-desc">
-                将来、中学校社会科の教員を目指しています。これからを担う全ての子どもたちが自ら「学校に行きたい」「学校が楽しい」と思える学級・学校を作りたいと思っています！
-            </div>
-        </div>
+        </div> <!-- /member-list -->
 
         <!-- トップに戻るボタン -->
         <a href="index.html" class="back-to-lp"><i class="fa-solid fa-arrow-left"></i> 講演会LPに戻る</a>
